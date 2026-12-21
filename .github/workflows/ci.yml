@@ -1,4 +1,4 @@
-name: Verify Model & Audit
+name: Verify Model, Figures & Reproducibility
 
 on:
   push:
@@ -14,10 +14,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip numpy scipy matplotlib pytest
-      - name: Run mathematical model unit tests
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run mathematical model unit tests (13 tests)
         working-directory: code
         run: pytest -v test_model.py
-      - name: Reproduce benchmark summary
+      - name: Reproduce benchmark summary and verify bit-for-bit match
         working-directory: code
-        run: python senolytic_selection_model.py
+        run: |
+          python senolytic_selection_model.py
+          git diff --exit-code model_summary.json
+      - name: Verify figure generation pipeline
+        working-directory: code
+        run: python generate_figures.py

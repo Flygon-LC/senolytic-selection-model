@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, mathematical model, or code, please cite it as below."
-title: "Senolytic selection without proliferation: why repeated killing can reshape the residual senescent-cell pool"
-type: article
-version: 1.0.0
+message: "If you use this manuscript, mathematical models, or simulation code, please cite the preferred article below."
+title: "Senolytic selection without proliferation: quantitative dynamics of heterogeneous depletion, reversible survivor protection, and tissue-level replenishment"
+type: software
+version: 1.1.0
 date-released: "2026-12-21"
 authors:
   - family-names: Bradshaw
@@ -11,22 +11,33 @@ authors:
     affiliation: "Flygon Labs, Flygon LC, Phoenix, Arizona, USA"
     email: "labs@flygonlc.com"
 abstract: >-
-  Senolytic therapies are administered intermittently in repeated pulses yet
-  rarely eliminate every senescent cell. Using a minimal two-compartment
-  repeated-pulse model and a three-compartment in vivo tissue-turnover
-  extension, this Perspective separates four mechanisms conflated as
-  resistance, derives the exact state-memory ratchet threshold
-  Delta_t_crit = tau_R * ln((1 - kappa_R) / (1 - kappa_S)), explains why
-  cancer adaptive therapy's competitive-suppression premise fails in
-  non-dividing senescent pools, and proposes a barcoded repeated-pulse
-  experimental protocol.
+  Intermittent senolytic regimens rarely eliminate every senescent cell, yet
+  multi-cycle susceptibility heterogeneity reshapes residual composition even
+  without proliferation. This computational research article and companion
+  simulation package formulate a closed two-compartment pulse model and a
+  mechanistic four-compartment in silico tissue-turnover model separating
+  constitutively resistant cells, drug-induced plastically protected cells,
+  sensitive cells, and an illustrative essential p16-high lineage.
 keywords:
   - cellular senescence
   - senolytics
   - drug resistance
   - non-genetic persistence
   - senotypes
+  - intermittent dosing
   - mathematical modeling
-  - geroscience
+  - viability selection
 repository-code: "https://github.com/Flygon-LC/senolytic-selection-model"
 license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Senolytic selection without proliferation: quantitative dynamics of heterogeneous depletion, reversible survivor protection, and tissue-level replenishment"
+  authors:
+    - family-names: Bradshaw
+      given-names: Ari Daniel
+      orcid: "https://orcid.org/0009-0008-8549-2273"
+      affiliation: "Flygon Labs, Flygon LC, Phoenix, Arizona, USA"
+      email: "labs@flygonlc.com"
+  year: 2026
+  month: 12
+  url: "https://github.com/Flygon-LC/senolytic-selection-model"

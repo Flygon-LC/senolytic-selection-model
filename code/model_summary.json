@@ -1,173 +1,951 @@
 {
-  "ecological_depletion_in_vitro": {
-    "params": {
-      "f_R0": 0.25,
-      "kappa_S": 0.85,
-      "kappa_R": 0.15
+  "closed_two_state_fR0_025": {
+    "ecological_depletion": {
+      "clearance_by_pulse": [
+        0.675,
+        0.3923,
+        0.2098,
+        0.1614,
+        0.152,
+        0.1504
+      ],
+      "f_R_post_by_pulse": [
+        0.6538,
+        0.9146,
+        0.9838,
+        0.9971,
+        0.9995,
+        0.9999
+      ],
+      "surviving_frac_after_pulse": [
+        0.325,
+        0.1975,
+        0.1561,
+        0.1309,
+        0.111,
+        0.0943
+      ]
     },
-    "clearance_by_pulse": [
-      0.675,
-      0.3923,
-      0.2098,
-      0.1614,
-      0.152,
-      0.1504
-    ],
-    "f_R_post_by_pulse": [
-      0.6538,
-      0.9146,
-      0.9838,
-      0.9971,
-      0.9995,
-      0.9999
-    ]
-  },
-  "plastic_memory_threshold": {
-    "tau_R_days": 14.0,
-    "ln_qR_over_qS": 1.7346,
-    "delta_t_crit_phi0_days": 24.28,
-    "phi_025_steady_state": {
-      "delta_t_7d": {
-        "f_R_pre_star": 0.5489,
-        "clearance_star": 0.4658,
-        "pulse6_clearance": 0.4664
-      },
-      "delta_t_21d": {
-        "f_R_pre_star": 0.1339,
-        "clearance_star": 0.7562,
-        "pulse6_clearance": 0.7568
-      },
-      "delta_t_42d": {
-        "f_R_pre_star": 0.0155,
-        "clearance_star": 0.8391,
-        "pulse6_clearance": 0.8391
+    "zero_induction_ratchet": {
+      "tau_R_days": 14.0,
+      "survival_ratio_r": 5.6667,
+      "ln_r": 1.7346,
+      "delta_t_crit_delta0_days": 24.28,
+      "delta_t_crit_delta_pos001_days": 28.24,
+      "delta_t_crit_delta_neg001_days": 21.3
+    },
+    "positive_induction_recovery_phi025": {
+      "delta_t_for_x_le_5pct_days": 29.87,
+      "delta_t_for_1pp_clearance_loss_days": 42.94,
+      "trajectories": {
+        "dt_7d": {
+          "f_R_pre_star": 0.5489,
+          "clearance_star": 0.4658,
+          "pulse1_clearance": 0.675,
+          "pulse6_clearance": 0.4659,
+          "surviving_frac_after_6": 0.0118224,
+          "expected_cells_per_10k_after_6": 118.22
+        },
+        "dt_21d": {
+          "f_R_pre_star": 0.1339,
+          "clearance_star": 0.7562,
+          "pulse1_clearance": 0.675,
+          "pulse6_clearance": 0.7559,
+          "surviving_frac_after_6": 0.000318652,
+          "expected_cells_per_10k_after_6": 3.19
+        },
+        "dt_24.2844d": {
+          "f_R_pre_star": 0.0926,
+          "clearance_star": 0.7852,
+          "pulse1_clearance": 0.675,
+          "pulse6_clearance": 0.7848,
+          "surviving_frac_after_6": 0.000177594,
+          "expected_cells_per_10k_after_6": 1.78
+        },
+        "dt_30d": {
+          "f_R_pre_star": 0.0493,
+          "clearance_star": 0.8155,
+          "pulse1_clearance": 0.675,
+          "pulse6_clearance": 0.8152,
+          "surviving_frac_after_6": 8.42359e-05,
+          "expected_cells_per_10k_after_6": 0.84
+        },
+        "dt_42d": {
+          "f_R_pre_star": 0.0155,
+          "clearance_star": 0.8391,
+          "pulse1_clearance": 0.675,
+          "pulse6_clearance": 0.8391,
+          "surviving_frac_after_6": 3.89836e-05,
+          "expected_cells_per_10k_after_6": 0.39
+        }
       }
     }
   },
-  "tissue_constitutive_orthogonal_chi0": {
+  "in_silico_tissue_constitutive_phi0_chi0": {
     "untreated": {
       "mean_harmful_burden": 1.0,
-      "mean_HB_fraction": 0.3,
-      "post_pulse12_HB_fraction": 0.3,
+      "mean_weighted_harm": 1.0,
+      "mean_abs_resistant": 0.3,
+      "mean_resistant_fraction": 0.3,
+      "last_dose_cycle": 0,
+      "last_dose_action": "none",
+      "post_last_dose_resistant_fraction": 0.3,
+      "post_last_dose_abs_resistant": 0.3,
+      "end_horizon_resistant_fraction": 0.3,
       "min_essential_E": 1.0,
       "essential_floor_violation": 0.0,
       "doses_administered": 0
     },
     "repeat_A": {
-      "mean_harmful_burden": 0.4666,
-      "mean_HB_fraction": 0.5772,
-      "post_pulse12_HB_fraction": 0.8559,
+      "mean_harmful_burden": 0.4512,
+      "mean_weighted_harm": 0.4512,
+      "mean_abs_resistant": 0.2351,
+      "mean_resistant_fraction": 0.5413,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8032,
+      "post_last_dose_abs_resistant": 0.2107,
+      "end_horizon_resistant_fraction": 0.4046,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
     "escalated_A": {
-      "mean_harmful_burden": 0.3769,
-      "mean_HB_fraction": 0.5311,
-      "post_pulse12_HB_fraction": 0.8936,
+      "mean_harmful_burden": 0.3683,
+      "mean_weighted_harm": 0.3683,
+      "mean_abs_resistant": 0.1729,
+      "mean_resistant_fraction": 0.4992,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A_high",
+      "post_last_dose_resistant_fraction": 0.8367,
+      "post_last_dose_abs_resistant": 0.1354,
+      "end_horizon_resistant_fraction": 0.3502,
       "min_essential_E": 0.2634,
       "essential_floor_violation": 0.2997,
       "doses_administered": 12
     },
     "alternating_AB": {
-      "mean_harmful_burden": 0.4044,
-      "mean_HB_fraction": 0.2842,
-      "post_pulse12_HB_fraction": 0.0803,
+      "mean_harmful_burden": 0.4049,
+      "mean_weighted_harm": 0.4049,
+      "mean_abs_resistant": 0.1022,
+      "mean_resistant_fraction": 0.2622,
+      "last_dose_cycle": 12,
+      "last_dose_action": "B",
+      "post_last_dose_resistant_fraction": 0.0733,
+      "post_last_dose_abs_resistant": 0.021,
+      "end_horizon_resistant_fraction": 0.1682,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
-    "residual_guided": {
-      "mean_harmful_burden": 0.5543,
-      "mean_HB_fraction": 0.4249,
-      "post_pulse12_HB_fraction": 0.4346,
+    "repeat_A_floored": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "alternating_AB_floored": {
+      "mean_harmful_burden": 0.5411,
+      "mean_weighted_harm": 0.5411,
+      "mean_abs_resistant": 0.1452,
+      "mean_resistant_fraction": 0.2829,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.6019,
+      "post_last_dose_abs_resistant": 0.1374,
+      "end_horizon_resistant_fraction": 0.2898,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "instant_myopic_guided": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "rt_residual_guided": {
+      "mean_harmful_burden": 0.5434,
+      "mean_weighted_harm": 0.5434,
+      "mean_abs_resistant": 0.166,
+      "mean_resistant_fraction": 0.3287,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7112,
+      "post_last_dose_abs_resistant": 0.1907,
+      "end_horizon_resistant_fraction": 0.319,
       "min_essential_E": 0.7029,
       "essential_floor_violation": 0.0,
       "doses_administered": 7
     }
   },
-  "tissue_constitutive_cross_resistant_chi075": {
+  "in_silico_tissue_constitutive_phi0_chi040": {
     "untreated": {
       "mean_harmful_burden": 1.0,
-      "mean_HB_fraction": 0.3,
-      "post_pulse12_HB_fraction": 0.3,
+      "mean_weighted_harm": 1.0,
+      "mean_abs_resistant": 0.3,
+      "mean_resistant_fraction": 0.3,
+      "last_dose_cycle": 0,
+      "last_dose_action": "none",
+      "post_last_dose_resistant_fraction": 0.3,
+      "post_last_dose_abs_resistant": 0.3,
+      "end_horizon_resistant_fraction": 0.3,
       "min_essential_E": 1.0,
       "essential_floor_violation": 0.0,
       "doses_administered": 0
     },
     "repeat_A": {
-      "mean_harmful_burden": 0.4666,
-      "mean_HB_fraction": 0.5772,
-      "post_pulse12_HB_fraction": 0.8559,
+      "mean_harmful_burden": 0.4512,
+      "mean_weighted_harm": 0.4512,
+      "mean_abs_resistant": 0.2351,
+      "mean_resistant_fraction": 0.5413,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8032,
+      "post_last_dose_abs_resistant": 0.2107,
+      "end_horizon_resistant_fraction": 0.4046,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
     "escalated_A": {
-      "mean_harmful_burden": 0.3769,
-      "mean_HB_fraction": 0.5311,
-      "post_pulse12_HB_fraction": 0.8936,
+      "mean_harmful_burden": 0.3683,
+      "mean_weighted_harm": 0.3683,
+      "mean_abs_resistant": 0.1729,
+      "mean_resistant_fraction": 0.4992,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A_high",
+      "post_last_dose_resistant_fraction": 0.8367,
+      "post_last_dose_abs_resistant": 0.1354,
+      "end_horizon_resistant_fraction": 0.3502,
       "min_essential_E": 0.2634,
       "essential_floor_violation": 0.2997,
       "doses_administered": 12
     },
     "alternating_AB": {
-      "mean_harmful_burden": 0.4999,
-      "mean_HB_fraction": 0.4309,
-      "post_pulse12_HB_fraction": 0.3724,
+      "mean_harmful_burden": 0.4462,
+      "mean_weighted_harm": 0.4462,
+      "mean_abs_resistant": 0.1436,
+      "mean_resistant_fraction": 0.337,
+      "last_dose_cycle": 12,
+      "last_dose_action": "B",
+      "post_last_dose_resistant_fraction": 0.2204,
+      "post_last_dose_abs_resistant": 0.075,
+      "end_horizon_resistant_fraction": 0.2242,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
-    "residual_guided": {
-      "mean_harmful_burden": 0.5924,
-      "mean_HB_fraction": 0.4688,
-      "post_pulse12_HB_fraction": 0.4409,
+    "repeat_A_floored": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "alternating_AB_floored": {
+      "mean_harmful_burden": 0.5807,
+      "mean_weighted_harm": 0.5807,
+      "mean_abs_resistant": 0.1848,
+      "mean_resistant_fraction": 0.3374,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.6552,
+      "post_last_dose_abs_resistant": 0.1727,
+      "end_horizon_resistant_fraction": 0.3082,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "instant_myopic_guided": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "rt_residual_guided": {
+      "mean_harmful_burden": 0.5604,
+      "mean_weighted_harm": 0.5604,
+      "mean_abs_resistant": 0.2271,
+      "mean_resistant_fraction": 0.4249,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.754,
+      "post_last_dose_abs_resistant": 0.2355,
+      "end_horizon_resistant_fraction": 0.3406,
       "min_essential_E": 0.7029,
       "essential_floor_violation": 0.0,
       "doses_administered": 7
     }
   },
-  "tissue_fast_plastic_tau14_chi0": {
+  "in_silico_tissue_constitutive_phi0_chi075": {
     "untreated": {
       "mean_harmful_burden": 1.0,
-      "mean_HB_fraction": 0.3,
-      "post_pulse12_HB_fraction": 0.3,
+      "mean_weighted_harm": 1.0,
+      "mean_abs_resistant": 0.3,
+      "mean_resistant_fraction": 0.3,
+      "last_dose_cycle": 0,
+      "last_dose_action": "none",
+      "post_last_dose_resistant_fraction": 0.3,
+      "post_last_dose_abs_resistant": 0.3,
+      "end_horizon_resistant_fraction": 0.3,
       "min_essential_E": 1.0,
       "essential_floor_violation": 0.0,
       "doses_administered": 0
     },
     "repeat_A": {
-      "mean_harmful_burden": 0.3859,
-      "mean_HB_fraction": 0.3898,
-      "post_pulse12_HB_fraction": 0.7636,
+      "mean_harmful_burden": 0.4512,
+      "mean_weighted_harm": 0.4512,
+      "mean_abs_resistant": 0.2351,
+      "mean_resistant_fraction": 0.5413,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8032,
+      "post_last_dose_abs_resistant": 0.2107,
+      "end_horizon_resistant_fraction": 0.4046,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
     "escalated_A": {
-      "mean_harmful_burden": 0.3339,
-      "mean_HB_fraction": 0.3858,
-      "post_pulse12_HB_fraction": 0.8474,
+      "mean_harmful_burden": 0.3683,
+      "mean_weighted_harm": 0.3683,
+      "mean_abs_resistant": 0.1729,
+      "mean_resistant_fraction": 0.4992,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A_high",
+      "post_last_dose_resistant_fraction": 0.8367,
+      "post_last_dose_abs_resistant": 0.1354,
+      "end_horizon_resistant_fraction": 0.3502,
       "min_essential_E": 0.2634,
       "essential_floor_violation": 0.2997,
       "doses_administered": 12
     },
     "alternating_AB": {
-      "mean_harmful_burden": 0.4072,
-      "mean_HB_fraction": 0.2428,
-      "post_pulse12_HB_fraction": 0.0685,
+      "mean_harmful_burden": 0.4941,
+      "mean_weighted_harm": 0.4941,
+      "mean_abs_resistant": 0.1914,
+      "mean_resistant_fraction": 0.4051,
+      "last_dose_cycle": 12,
+      "last_dose_action": "B",
+      "post_last_dose_resistant_fraction": 0.3498,
+      "post_last_dose_abs_resistant": 0.1428,
+      "end_horizon_resistant_fraction": 0.2845,
       "min_essential_E": 0.567,
       "essential_floor_violation": 0.0449,
       "doses_administered": 12
     },
-    "residual_guided": {
-      "mean_harmful_burden": 0.5215,
-      "mean_HB_fraction": 0.3512,
-      "post_pulse12_HB_fraction": 0.2952,
+    "repeat_A_floored": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
       "min_essential_E": 0.7029,
       "essential_floor_violation": 0.0,
       "doses_administered": 7
+    },
+    "alternating_AB_floored": {
+      "mean_harmful_burden": 0.6204,
+      "mean_weighted_harm": 0.6204,
+      "mean_abs_resistant": 0.2245,
+      "mean_resistant_fraction": 0.3823,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.6977,
+      "post_last_dose_abs_resistant": 0.2097,
+      "end_horizon_resistant_fraction": 0.3265,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "instant_myopic_guided": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "rt_residual_guided": {
+      "mean_harmful_burden": 0.5735,
+      "mean_weighted_harm": 0.5735,
+      "mean_abs_resistant": 0.2561,
+      "mean_resistant_fraction": 0.4712,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7578,
+      "post_last_dose_abs_resistant": 0.2405,
+      "end_horizon_resistant_fraction": 0.3429,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    }
+  },
+  "in_silico_tissue_fast_plastic_phi025_tau14": {
+    "untreated": {
+      "mean_harmful_burden": 1.0,
+      "mean_weighted_harm": 1.0,
+      "mean_abs_resistant": 0.3,
+      "mean_resistant_fraction": 0.3,
+      "last_dose_cycle": 0,
+      "last_dose_action": "none",
+      "post_last_dose_resistant_fraction": 0.3,
+      "post_last_dose_abs_resistant": 0.3,
+      "end_horizon_resistant_fraction": 0.3,
+      "min_essential_E": 1.0,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 0
+    },
+    "repeat_A": {
+      "mean_harmful_burden": 0.453,
+      "mean_weighted_harm": 0.453,
+      "mean_abs_resistant": 0.2408,
+      "mean_resistant_fraction": 0.554,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8528,
+      "post_last_dose_abs_resistant": 0.2247,
+      "end_horizon_resistant_fraction": 0.4055,
+      "min_essential_E": 0.567,
+      "essential_floor_violation": 0.0449,
+      "doses_administered": 12
+    },
+    "escalated_A": {
+      "mean_harmful_burden": 0.3695,
+      "mean_weighted_harm": 0.3695,
+      "mean_abs_resistant": 0.177,
+      "mean_resistant_fraction": 0.5117,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A_high",
+      "post_last_dose_resistant_fraction": 0.8942,
+      "post_last_dose_abs_resistant": 0.1453,
+      "end_horizon_resistant_fraction": 0.3512,
+      "min_essential_E": 0.2634,
+      "essential_floor_violation": 0.2997,
+      "doses_administered": 12
+    },
+    "alternating_AB": {
+      "mean_harmful_burden": 0.4056,
+      "mean_weighted_harm": 0.4056,
+      "mean_abs_resistant": 0.1058,
+      "mean_resistant_fraction": 0.2742,
+      "last_dose_cycle": 12,
+      "last_dose_action": "B",
+      "post_last_dose_resistant_fraction": 0.0741,
+      "post_last_dose_abs_resistant": 0.0212,
+      "end_horizon_resistant_fraction": 0.1682,
+      "min_essential_E": 0.567,
+      "essential_floor_violation": 0.0449,
+      "doses_administered": 12
+    },
+    "repeat_A_floored": {
+      "mean_harmful_burden": 0.5751,
+      "mean_weighted_harm": 0.5751,
+      "mean_abs_resistant": 0.2605,
+      "mean_resistant_fraction": 0.4801,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8182,
+      "post_last_dose_abs_resistant": 0.2599,
+      "end_horizon_resistant_fraction": 0.3426,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "alternating_AB_floored": {
+      "mean_harmful_burden": 0.5421,
+      "mean_weighted_harm": 0.5421,
+      "mean_abs_resistant": 0.1482,
+      "mean_resistant_fraction": 0.2907,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7013,
+      "post_last_dose_abs_resistant": 0.1601,
+      "end_horizon_resistant_fraction": 0.2896,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "instant_myopic_guided": {
+      "mean_harmful_burden": 0.5751,
+      "mean_weighted_harm": 0.5751,
+      "mean_abs_resistant": 0.2605,
+      "mean_resistant_fraction": 0.4801,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8182,
+      "post_last_dose_abs_resistant": 0.2599,
+      "end_horizon_resistant_fraction": 0.3426,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "rt_residual_guided": {
+      "mean_harmful_burden": 0.5472,
+      "mean_weighted_harm": 0.5472,
+      "mean_abs_resistant": 0.1811,
+      "mean_resistant_fraction": 0.3507,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8106,
+      "post_last_dose_abs_resistant": 0.2471,
+      "end_horizon_resistant_fraction": 0.3367,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    }
+  },
+  "in_silico_tissue_slow_plastic_phi025_tau45": {
+    "untreated": {
+      "mean_harmful_burden": 1.0,
+      "mean_weighted_harm": 1.0,
+      "mean_abs_resistant": 0.3,
+      "mean_resistant_fraction": 0.3,
+      "last_dose_cycle": 0,
+      "last_dose_action": "none",
+      "post_last_dose_resistant_fraction": 0.3,
+      "post_last_dose_abs_resistant": 0.3,
+      "end_horizon_resistant_fraction": 0.3,
+      "min_essential_E": 1.0,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 0
+    },
+    "repeat_A": {
+      "mean_harmful_burden": 0.4577,
+      "mean_weighted_harm": 0.4577,
+      "mean_abs_resistant": 0.2483,
+      "mean_resistant_fraction": 0.5645,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8565,
+      "post_last_dose_abs_resistant": 0.2302,
+      "end_horizon_resistant_fraction": 0.4129,
+      "min_essential_E": 0.567,
+      "essential_floor_violation": 0.0449,
+      "doses_administered": 12
+    },
+    "escalated_A": {
+      "mean_harmful_burden": 0.3723,
+      "mean_weighted_harm": 0.3723,
+      "mean_abs_resistant": 0.1818,
+      "mean_resistant_fraction": 0.5209,
+      "last_dose_cycle": 12,
+      "last_dose_action": "A_high",
+      "post_last_dose_resistant_fraction": 0.8966,
+      "post_last_dose_abs_resistant": 0.1484,
+      "end_horizon_resistant_fraction": 0.3573,
+      "min_essential_E": 0.2634,
+      "essential_floor_violation": 0.2997,
+      "doses_administered": 12
+    },
+    "alternating_AB": {
+      "mean_harmful_burden": 0.405,
+      "mean_weighted_harm": 0.405,
+      "mean_abs_resistant": 0.1087,
+      "mean_resistant_fraction": 0.2819,
+      "last_dose_cycle": 12,
+      "last_dose_action": "B",
+      "post_last_dose_resistant_fraction": 0.0774,
+      "post_last_dose_abs_resistant": 0.022,
+      "end_horizon_resistant_fraction": 0.1692,
+      "min_essential_E": 0.567,
+      "essential_floor_violation": 0.0449,
+      "doses_administered": 12
+    },
+    "repeat_A_floored": {
+      "mean_harmful_burden": 0.5784,
+      "mean_weighted_harm": 0.5784,
+      "mean_abs_resistant": 0.2667,
+      "mean_resistant_fraction": 0.4887,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8199,
+      "post_last_dose_abs_resistant": 0.2626,
+      "end_horizon_resistant_fraction": 0.3453,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "alternating_AB_floored": {
+      "mean_harmful_burden": 0.5425,
+      "mean_weighted_harm": 0.5425,
+      "mean_abs_resistant": 0.1515,
+      "mean_resistant_fraction": 0.2973,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.7015,
+      "post_last_dose_abs_resistant": 0.1602,
+      "end_horizon_resistant_fraction": 0.2931,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "instant_myopic_guided": {
+      "mean_harmful_burden": 0.5784,
+      "mean_weighted_harm": 0.5784,
+      "mean_abs_resistant": 0.2667,
+      "mean_resistant_fraction": 0.4887,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8199,
+      "post_last_dose_abs_resistant": 0.2626,
+      "end_horizon_resistant_fraction": 0.3453,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    },
+    "rt_residual_guided": {
+      "mean_harmful_burden": 0.5486,
+      "mean_weighted_harm": 0.5486,
+      "mean_abs_resistant": 0.1855,
+      "mean_resistant_fraction": 0.3583,
+      "last_dose_cycle": 11,
+      "last_dose_action": "A",
+      "post_last_dose_resistant_fraction": 0.8124,
+      "post_last_dose_abs_resistant": 0.2499,
+      "end_horizon_resistant_fraction": 0.3395,
+      "min_essential_E": 0.7029,
+      "essential_floor_violation": 0.0,
+      "doses_administered": 7
+    }
+  },
+  "alternating_phase_B_first_constitutive_chi0": {
+    "mean_harmful_burden": 0.4069,
+    "mean_weighted_harm": 0.4069,
+    "mean_abs_resistant": 0.0893,
+    "mean_resistant_fraction": 0.2422,
+    "last_dose_cycle": 12,
+    "last_dose_action": "A",
+    "post_last_dose_resistant_fraction": 0.5482,
+    "post_last_dose_abs_resistant": 0.084,
+    "end_horizon_resistant_fraction": 0.2835,
+    "min_essential_E": 0.567,
+    "essential_floor_violation": 0.0449,
+    "doses_administered": 12
+  },
+  "optimal_floored_schedule_benchmarks": {
+    "constitutive_chi0": {
+      "best_actions": [
+        "A",
+        "B",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "B",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.5349,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.5349,
+        "mean_weighted_harm": 0.5349,
+        "mean_abs_resistant": 0.1704,
+        "mean_resistant_fraction": 0.3345,
+        "last_dose_cycle": 11,
+        "last_dose_action": "A",
+        "post_last_dose_resistant_fraction": 0.7107,
+        "post_last_dose_abs_resistant": 0.1904,
+        "end_horizon_resistant_fraction": 0.3188,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 10
+    },
+    "constitutive_chi040": {
+      "best_actions": [
+        "A",
+        "B",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.5604,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.5604,
+        "mean_weighted_harm": 0.5604,
+        "mean_abs_resistant": 0.2271,
+        "mean_resistant_fraction": 0.4249,
+        "last_dose_cycle": 11,
+        "last_dose_action": "A",
+        "post_last_dose_resistant_fraction": 0.754,
+        "post_last_dose_abs_resistant": 0.2355,
+        "end_horizon_resistant_fraction": 0.3406,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 3
+    },
+    "constitutive_chi075": {
+      "best_actions": [
+        "A",
+        "A",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.5735,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.5735,
+        "mean_weighted_harm": 0.5735,
+        "mean_abs_resistant": 0.2561,
+        "mean_resistant_fraction": 0.4712,
+        "last_dose_cycle": 11,
+        "last_dose_action": "A",
+        "post_last_dose_resistant_fraction": 0.7578,
+        "post_last_dose_abs_resistant": 0.2405,
+        "end_horizon_resistant_fraction": 0.3429,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 1
+    },
+    "fast_plastic_tau14_chi0": {
+      "best_actions": [
+        "A",
+        "B",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "B",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.536,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.536,
+        "mean_weighted_harm": 0.536,
+        "mean_abs_resistant": 0.1739,
+        "mean_resistant_fraction": 0.3435,
+        "last_dose_cycle": 11,
+        "last_dose_action": "A",
+        "post_last_dose_resistant_fraction": 0.7829,
+        "post_last_dose_abs_resistant": 0.2099,
+        "end_horizon_resistant_fraction": 0.3185,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 10
+    },
+    "slow_plastic_tau45_chi0": {
+      "best_actions": [
+        "A",
+        "B",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E",
+        "B",
+        "hold_E",
+        "A",
+        "hold_E",
+        "A",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.5372,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.5372,
+        "mean_weighted_harm": 0.5372,
+        "mean_abs_resistant": 0.1781,
+        "mean_resistant_fraction": 0.3513,
+        "last_dose_cycle": 11,
+        "last_dose_action": "A",
+        "post_last_dose_resistant_fraction": 0.7855,
+        "post_last_dose_abs_resistant": 0.2127,
+        "end_horizon_resistant_fraction": 0.3215,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 10
+    },
+    "constitutive_wR2_chi0": {
+      "best_actions": [
+        "B",
+        "A",
+        "B",
+        "hold_E",
+        "A",
+        "hold_E",
+        "B",
+        "hold_E",
+        "A",
+        "hold_E",
+        "B",
+        "hold_E"
+      ],
+      "best_mean_weighted_harm": 0.5213,
+      "verified_ode_metrics": {
+        "mean_harmful_burden": 0.5538,
+        "mean_weighted_harm": 0.5213,
+        "mean_abs_resistant": 0.1239,
+        "mean_resistant_fraction": 0.2376,
+        "last_dose_cycle": 11,
+        "last_dose_action": "B",
+        "post_last_dose_resistant_fraction": 0.0754,
+        "post_last_dose_abs_resistant": 0.0316,
+        "end_horizon_resistant_fraction": 0.2013,
+        "min_essential_E": 0.7029,
+        "essential_floor_violation": 0.0,
+        "doses_administered": 7
+      },
+      "unpruned_leaves_evaluated": 16
+    },
+    "rt_guided_sweep_max_gaps": {
+      "constitutive_chi_grid_21pts": {
+        "max_gap_pct": 1.9,
+        "at_chi": 0.45,
+        "rt_guided": 0.5735,
+        "exact_opt": 0.5628
+      },
+      "wR_grid_19pts_chi0": {
+        "max_gap_pct": 2.16,
+        "at_wR": 1.1,
+        "rt_guided": 0.5475,
+        "exact_opt": 0.5359
+      },
+      "fast_plastic_tau14_gap_pct": 2.09,
+      "slow_plastic_tau45_gap_pct": 2.12
+    }
+  },
+  "sensitivity_analyses": {
+    "crossover_by_kappa_B_on_HA": {
+      "0.00": 0.0968,
+      "0.10": 0.2457,
+      "0.25": 0.4408,
+      "0.40": 0.6089,
+      "0.50": 0.7087,
+      "0.60": 0.8004
+    },
+    "karin_saturation_stress": {
+      "s_0": {
+        "crossover_unconstrained": 0.4408,
+        "repeat_A_mean_H": 0.4512,
+        "alternating_chi0_mean_H": 0.4049
+      },
+      "s_1": {
+        "crossover_unconstrained": 0.3564,
+        "repeat_A_mean_H": 0.3789,
+        "alternating_chi0_mean_H": 0.3484
+      },
+      "s_5": {
+        "crossover_unconstrained": 0.2563,
+        "repeat_A_mean_H": 0.2787,
+        "alternating_chi0_mean_H": 0.2624
+      }
+    },
+    "relative_harm_weight_wR": {
+      "wR_0.25": {
+        "repeat_A_floored": 0.4922,
+        "alternating_AB_floored": 0.5577,
+        "rt_residual_guided": 0.4922
+      },
+      "wR_0.5": {
+        "repeat_A_floored": 0.5241,
+        "alternating_AB_floored": 0.5512,
+        "rt_residual_guided": 0.5241
+      },
+      "wR_1": {
+        "repeat_A_floored": 0.5735,
+        "alternating_AB_floored": 0.5411,
+        "rt_residual_guided": 0.5434
+      },
+      "wR_2": {
+        "repeat_A_floored": 0.6382,
+        "alternating_AB_floored": 0.528,
+        "rt_residual_guided": 0.5289
+      }
+    },
+    "floored_alt_vs_repeat_A_wR_crossover_chi0": 0.7078,
+    "safety_barrier_miscalibration": {
+      "true_kE_0.1100": {
+        "unbuffered_min_E": 0.7029,
+        "unbuffered_doses": 7,
+        "buffered_002_min_E": 0.7247,
+        "buffered_002_doses": 6,
+        "buffered_002_mean_H": 0.5934
+      },
+      "true_kE_0.1155": {
+        "unbuffered_min_E": 0.6957,
+        "unbuffered_doses": 7,
+        "buffered_002_min_E": 0.7195,
+        "buffered_002_doses": 6,
+        "buffered_002_mean_H": 0.595
+      },
+      "true_kE_0.1210": {
+        "unbuffered_min_E": 0.6914,
+        "unbuffered_doses": 7,
+        "buffered_002_min_E": 0.7216,
+        "buffered_002_doses": 6,
+        "buffered_002_mean_H": 0.6076
+      }
     }
   }
 }
