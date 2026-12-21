@@ -1,0 +1,34 @@
+{
+  "title": "Senolytic selection without proliferation: why repeated killing can reshape the residual senescent-cell pool",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-21",
+  "description": "<p>Preprint manuscript, publication figures, and reproducible Python simulation package examining repeated-pulse selection in non-proliferating senescent-cell populations. Includes exact analytical derivations of ecological depletion and the reversible state-memory ratchet threshold, an in vivo multi-senotype tissue-turnover model with structurally essential p16-high lineage protection, a barcoded repeated-pulse experimental protocol, and automated verification tests.</p><p>Manuscript and figures are shared under CC BY 4.0; companion code is licensed under Apache-2.0.</p>",
+  "creators": [
+    {
+      "name": "Bradshaw, Ari Daniel",
+      "orcid": "0009-0008-8549-2273",
+      "affiliation": "Flygon Labs, Flygon LC, Phoenix, Arizona, USA"
+    }
+  ],
+  "keywords": [
+    "cellular senescence",
+    "senolytics",
+    "drug resistance",
+    "non-genetic persistence",
+    "senotypes",
+    "intermittent dosing",
+    "mathematical modeling",
+    "geroscience"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Flygon-LC/senolytic-selection-model",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
