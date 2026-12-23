@@ -15,6 +15,7 @@ from senolytic_selection_model import (
     critical_interval_zero_induction,
     ecological_depletion_exact,
     enumerate_optimal_floored_schedule,
+    exact_vectorized_opt_and_rt,
     find_alternation_crossover,
     iterate_two_state_closed,
     plastic_fixed_point,
@@ -194,6 +195,23 @@ def test_saturation_shifts_crossover_and_relative_vs_absolute_enrichment():
     rep = simulate_four_state_tissue("repeat_A", FourStateTissueParams(phi_A=0.0))["metrics"]
     assert rep["post_last_dose_resistant_fraction"] > 0.75   # relative share rises sharply from 0.30
     assert rep["post_last_dose_abs_resistant"] < 0.30        # absolute resistant count decreases below 0.30!
+
+
+def test_fine_grid_rt_guided_optimality_bound_under_3_1_pct():
+    """Verify fine-grid switching discontinuities (~3.0% near chi=0.005 & w_R=0.99) and strict <=3.1% bound."""
+    max_chi = 0.0
+    for c in np.linspace(0.0, 1.0, 201):
+        opt, rt, _ = exact_vectorized_opt_and_rt(FourStateTissueParams(phi_A=0.0, cross_resistance=float(c)))
+        gap = 100.0 * (rt - opt) / opt
+        max_chi = max(max_chi, gap)
+    assert 3.00 < max_chi < 3.10
+
+    max_wr = 0.0
+    for w in np.linspace(0.20, 2.00, 181):
+        opt, rt, _ = exact_vectorized_opt_and_rt(FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w)))
+        gap = 100.0 * (rt - opt) / opt
+        max_wr = max(max_wr, gap)
+    assert 2.95 < max_wr < 3.10
 
 
 def test_benchmark_summary_values_non_trivial():

@@ -19,6 +19,7 @@ import numpy as np
 
 from senolytic_selection_model import (
     FourStateTissueParams,
+    _exact_linear_mean_J,
     critical_interval_zero_induction,
     ecological_depletion_exact,
     enumerate_optimal_floored_schedule,
@@ -539,21 +540,21 @@ def build_figure_3() -> None:
     ax_a2.spines["right"].set_visible(False)
     ax_a2.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=BORDER, loc="lower center", ncol=2, fontsize=5.85, columnspacing=0.65)
 
-    # --- Panel b: Fair matched E-floor policy comparison across chi in [0, 1] + exact OPT ---
+    # --- Panel b: Fair matched E-floor policy comparison across FINE 201-pt chi grid + exact OPT ---
     ax_b = fig.add_subplot(outer[0, 1])
-    chis = np.linspace(0.0, 1.0, 21)
-    y_rep_fl = [simulate_four_state_tissue("repeat_A_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for c in chis]
-    y_alt_fl = [simulate_four_state_tissue("alternating_AB_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for c in chis]
-    y_myo_fl = [simulate_four_state_tissue("instant_myopic_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for c in chis]
-    y_rtg_fl = [simulate_four_state_tissue("rt_residual_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for c in chis]
+    chis = np.linspace(0.0, 1.0, 201)
+    y_rep_fl = [_exact_linear_mean_J("repeat_A_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c))) for c in chis]
+    y_alt_fl = [_exact_linear_mean_J("alternating_AB_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c))) for c in chis]
+    y_myo_fl = [_exact_linear_mean_J("instant_myopic_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c))) for c in chis]
+    y_rtg_fl = [_exact_linear_mean_J("rt_residual_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=float(c))) for c in chis]
 
     opt_chis = [0.0, 0.25, 0.40, 0.60, 0.75, 1.0]
     opt_vals = [enumerate_optimal_floored_schedule(FourStateTissueParams(phi_A=0.0, cross_resistance=c))["best_mean_weighted_harm"] for c in opt_chis]
 
     ax_b.plot(chis, y_rep_fl, "-", color=ORANGE, lw=2.0, label="Repeat A (E-floored, 7 doses)")
-    ax_b.plot(chis, y_alt_fl, "o-", color=BLUE, lw=1.9, ms=3.5, label="Blind Alt A/B (E-floored, 7 doses)")
+    ax_b.plot(chis, y_alt_fl, "o-", color=BLUE, lw=1.9, ms=3.5, markevery=20, label="Blind Alt A/B (E-floored, 7 doses)")
     ax_b.plot(chis, y_myo_fl, ":", color=PURPLE, lw=1.8, label="Instant myopic (blind to $\\gamma_i$)")
-    ax_b.plot(chis, y_rtg_fl, "s-", color=TEAL, lw=2.1, ms=4.2, label="Residence-time guided (E-floored)")
+    ax_b.plot(chis, y_rtg_fl, "s-", color=TEAL, lw=2.0, ms=4.0, markevery=20, label="Residence-time guided (E-floored)")
     ax_b.plot(opt_chis, opt_vals, "*", color=NAVY, ms=8.5, zorder=6, label="Exact enumerated 12-cycle optimum")
 
     ax_b.set_title(r"Matched $E$-floor comparators vs. exact optimum ($\phi_A=0$)", loc="left", pad=7, color=NAVY)
@@ -620,16 +621,16 @@ def build_figure_3() -> None:
     ax_c.set_ylabel(r"Baseline resistant share, $f_{C,0}$ (%)")
     ax_c.text(-0.15, 1.07, "c", transform=ax_c.transAxes, fontsize=12.5, fontweight="bold", color=NAVY)
 
-    # --- Panel d: Relative harmfulness weighting w_R (Tripathi quieter vs fibrotic survivors) ---
+    # --- Panel d: Relative harmfulness weighting w_R on FINE 181-pt grid ---
     ax_d = fig.add_subplot(outer[1, 1])
-    wrs = np.linspace(0.20, 2.0, 19)
-    j_rep = [simulate_four_state_tissue("repeat_A_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for w in wrs]
-    j_alt = [simulate_four_state_tissue("alternating_AB_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for w in wrs]
-    j_rtg = [simulate_four_state_tissue("rt_residual_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w)), steps_per_cycle=100)["metrics"]["mean_weighted_harm"] for w in wrs]
+    wrs = np.linspace(0.20, 2.00, 181)
+    j_rep = [_exact_linear_mean_J("repeat_A_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w))) for w in wrs]
+    j_alt = [_exact_linear_mean_J("alternating_AB_floored", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w))) for w in wrs]
+    j_rtg = [_exact_linear_mean_J("rt_residual_guided", FourStateTissueParams(phi_A=0.0, cross_resistance=0.0, w_R=float(w))) for w in wrs]
 
     ax_d.plot(wrs, j_rep, "-", color=ORANGE, lw=2.0, label="Repeat A (E-floored)")
-    ax_d.plot(wrs, j_alt, "o-", color=BLUE, lw=1.9, ms=3.5, label="Blind Alt A/B (E-floored)")
-    ax_d.plot(wrs, j_rtg, "s-", color=TEAL, lw=2.1, ms=4.2, label=r"RT-guided ($w_R$- & $\chi$-aware)")
+    ax_d.plot(wrs, j_alt, "o-", color=BLUE, lw=1.9, ms=3.5, markevery=15, label="Blind Alt A/B (E-floored)")
+    ax_d.plot(wrs, j_rtg, "s-", color=TEAL, lw=2.0, ms=4.0, markevery=15, label=r"RT-guided ($w_R$- & $\chi$-aware)")
     ax_d.axvline(1.0, color=GRAY_LINE, ls=":", lw=1.1)
     ax_d.text(0.24, 0.625, "Quieter survivors\n(Tripathi-like)\nAlt A/B underperforms", fontsize=6.9, color=SLATE, ha="left", va="top")
     ax_d.text(1.96, 0.585, "More fibrotic /\nharmful survivors\nSwitching gains", fontsize=6.9, color=SLATE, ha="right", va="top")

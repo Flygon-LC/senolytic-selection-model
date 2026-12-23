@@ -2,8 +2,9 @@
   "title": "Senolytic selection without proliferation: quantitative dynamics of heterogeneous depletion, reversible survivor protection, and tissue-level replenishment",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-21",
-  "description": "<p>Computational research article preprint, publication figures, and reproducible Python simulation package analyzing repeated-pulse selection in non-proliferating senescent-cell populations. Includes exact derivations of viability-selection clearance decline, finite-pool extinction trajectories, positive-induction tolerance recovery intervals, unequal endogenous clearance boundaries, a four-compartment in silico tissue-turnover model with Karin-style saturating clearance and matched safety-floor exact optimal-schedule benchmarks, an eight-arm experimental protocol, and 13 automated unit tests.</p><p>Manuscript text and figures are licensed under CC BY 4.0; companion code is licensed under Apache-2.0.</p>",
+  "publication_date": "2026-12-23",
+  "version": "v1.1.1",
+  "description": "<p>Computational research article preprint, publication figures, and reproducible Python simulation package analyzing repeated-pulse selection in non-proliferating senescent-cell populations. Includes exact derivations of viability-selection clearance decline, finite-pool extinction trajectories, positive-induction tolerance recovery intervals, unequal endogenous clearance boundaries, a four-compartment in silico tissue-turnover model with Karin-style saturating clearance and matched safety-floor exact optimal-schedule benchmarks across fine parameter grids, an eight-arm experimental protocol, and 14 automated unit tests.</p><p>Manuscript text and figures are licensed under CC BY 4.0; companion code is licensed under Apache-2.0.</p>",
   "creators": [
     {
       "name": "Bradshaw, Ari Daniel",

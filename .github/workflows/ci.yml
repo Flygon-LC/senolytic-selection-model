@@ -15,7 +15,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
-      - name: Run mathematical model unit tests (13 tests)
+      - name: Run mathematical model unit tests (14 tests)
         working-directory: code
         run: pytest -v test_model.py
       - name: Reproduce benchmark summary and verify bit-for-bit match

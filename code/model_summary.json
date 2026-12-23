@@ -859,20 +859,29 @@
       "unpruned_leaves_evaluated": 16
     },
     "rt_guided_sweep_max_gaps": {
-      "constitutive_chi_grid_21pts": {
-        "max_gap_pct": 1.9,
-        "at_chi": 0.45,
-        "rt_guided": 0.5735,
-        "exact_opt": 0.5628
+      "baseline_constitutive_chi0_gap_pct": 1.58,
+      "constitutive_chi_fine_201pts": {
+        "max_gap_pct": 3.02,
+        "at_chi": 0.005,
+        "rt_guided": 0.5515,
+        "exact_opt": 0.5353
       },
-      "wR_grid_19pts_chi0": {
-        "max_gap_pct": 2.16,
-        "at_wR": 1.1,
-        "rt_guided": 0.5475,
-        "exact_opt": 0.5359
+      "wR_fine_181pts_chi0": {
+        "max_gap_pct": 3.0,
+        "at_wR": 0.99,
+        "rt_guided": 0.5509,
+        "exact_opt": 0.5348
       },
-      "fast_plastic_tau14_gap_pct": 2.09,
-      "slow_plastic_tau45_gap_pct": 2.12
+      "plastic_fine_max": {
+        "max_gap_pct": 2.98,
+        "at_tau_P": 14,
+        "at_chi": 0.02,
+        "rt_guided": 0.5536,
+        "exact_opt": 0.5376
+      },
+      "fast_plastic_tau14_chi0_gap_pct": 2.09,
+      "slow_plastic_tau45_chi0_gap_pct": 2.13,
+      "overall_fine_sweep_bound_pct": 3.1
     }
   },
   "sensitivity_analyses": {
