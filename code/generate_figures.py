@@ -499,10 +499,10 @@ def build_figure_3() -> None:
     r_rtg = simulate_four_state_tissue("rt_residual_guided", p0)
 
     t_m = r_rep["t"] / 30.0
-    ax_a1.plot(t_m, r_rep["H_total"], color=ORANGE, lw=1.45, label=f"Repeat A (12d; H={r_rep['metrics']['mean_harmful_burden']:.2f})")
-    ax_a1.plot(t_m, r_alt["H_total"], color=BLUE, lw=1.55, label=f"Alt A/B (12d; H={r_alt['metrics']['mean_harmful_burden']:.2f})")
-    ax_a1.plot(t_m, r_esc["H_total"], color=CRIMSON, lw=1.25, ls=":", label=f"Esc A (12d; H={r_esc['metrics']['mean_harmful_burden']:.2f})")
-    ax_a1.plot(t_m, r_rtg["H_total"], color=TEAL, lw=1.65, label=f"RT-guided+E (7d; H={r_rtg['metrics']['mean_harmful_burden']:.2f})")
+    ax_a1.plot(t_m, r_rep["H_total"], color=ORANGE, lw=1.45, label=f"Repeat A (12 doses; H={r_rep['metrics']['mean_harmful_burden']:.2f})")
+    ax_a1.plot(t_m, r_alt["H_total"], color=BLUE, lw=1.55, label=f"Alt A/B (12 doses; H={r_alt['metrics']['mean_harmful_burden']:.2f})")
+    ax_a1.plot(t_m, r_esc["H_total"], color=CRIMSON, lw=1.25, ls=":", label=f"Esc A (12 doses; H={r_esc['metrics']['mean_harmful_burden']:.2f})")
+    ax_a1.plot(t_m, r_rtg["H_total"], color=TEAL, lw=1.65, label=f"RT-guided+E (7 doses; H={r_rtg['metrics']['mean_harmful_burden']:.2f})")
     ax_a1.set_ylabel(r"Harmful $H(t)$")
     ax_a1.set_ylim(0.05, 1.38)
     ax_a1.set_yticks([0.2, 0.6, 1.0])
@@ -510,7 +510,7 @@ def build_figure_3() -> None:
     ax_a1.spines["top"].set_visible(False)
     ax_a1.spines["right"].set_visible(False)
     plt.setp(ax_a1.get_xticklabels(), visible=False)
-    ax_a1.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=BORDER, loc="upper center", ncol=2, fontsize=6.15, columnspacing=0.6)
+    ax_a1.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=BORDER, loc="upper center", ncol=2, fontsize=5.7, columnspacing=0.45)
     ax_a1.set_title(r"In silico tissue: paired $H(t)$ & $E(t)$ ($\phi_A=0, \chi=0$)", loc="left", pad=7, color=NAVY)
     ax_a1.text(-0.15, 1.12, "a", transform=ax_a1.transAxes, fontsize=12.5, fontweight="bold", color=NAVY)
 
