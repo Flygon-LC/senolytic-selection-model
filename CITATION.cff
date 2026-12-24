@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this manuscript, mathematical models, or simulation code, please cite the preferred article below."
 title: "Senolytic selection without proliferation: quantitative dynamics of heterogeneous depletion, reversible survivor protection, and tissue-level replenishment"
 type: software
-version: 1.1.1
-date-released: "2026-12-23"
+version: 1.1.2
+date-released: "2026-12-24"
 doi: "10.5281/zenodo.25504115"
 authors:
   - family-names: Bradshaw

@@ -2,8 +2,8 @@
 
 **Author:** Ari Daniel Bradshaw ([ORCID: 0009-0008-8549-2273](https://orcid.org/0009-0008-8549-2273))  
 **Affiliation:** Flygon Labs, Flygon LC, Phoenix, Arizona, USA  
-**Date:** December 23, 2026  
-**Version:** `v1.1.1`  
+**Date:** December 24, 2026  
+**Version:** `v1.1.2`  
 **DOI (Zenodo Concept DOI):** [10.5281/zenodo.25504115](https://doi.org/10.5281/zenodo.25504115)  
 **Article type:** Research Article (Computational & Quantitative Biology)  
 
